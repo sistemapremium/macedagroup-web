@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Muestra v2 | Maceda Group, lotes sobre la Ruta 11</title>
+<meta name="theme-color" content="#0E131B">
+<link rel="icon" type="image/png" href="../img/maceda_iso_tinta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/calle-loteo-m.webp" media="(max-width: 767px)">
+<link rel="preload" as="image" href="../img/calle-loteo.webp" media="(min-width: 768px)">
+<style>
+:root{
+  --ink:#0E131B; --ink2:#2B3340; --paper:#F5F2EC; --paper2:#ECE7DE; --muted:#6E685E;
+  --acc:#C46A3C; --acc2:#E9B999; --wa:#25D366;
+  --serif:'Instrument Serif',Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --gut:clamp(16px,4.6vw,64px); --max:1240px;
+  --glass:rgba(255,255,255,.12); --hair:rgba(255,255,255,.28);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;touch-action:pan-y;scroll-behavior:smooth}
+html,body{overflow-x:hidden;max-width:100%}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- botones estilo iOS ---------- */
+.b{position:relative;display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 22px 0 8px;border-radius:999px;
+   font:600 16px/1 var(--sans);letter-spacing:-.01em;cursor:pointer;border:0;
+   transition:transform .25s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease);-webkit-tap-highlight-color:transparent}
+.b:active{transform:scale(.965)}
+.b .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.b .ic svg{width:20px;height:20px}
+.b .fl{width:16px;height:16px;margin-left:2px;opacity:.55;transition:transform .25s var(--ease),opacity .25s}
+.b:hover .fl{transform:translateX(3px);opacity:.9}
+/* principal: blanco luminoso, como el botón primario de iOS sobre foto */
+.b-pri{background:linear-gradient(180deg,#fff 0%,#F1EEE8 100%);color:var(--ink);
+       box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.18)}
+.b-pri .ic{background:var(--wa);color:#fff;box-shadow:0 2px 6px rgba(37,211,102,.45)}
+.b-pri:hover{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 16px 40px rgba(0,0,0,.32),0 2px 6px rgba(0,0,0,.18)}
+/* vidrio: material translúcido de iOS */
+.b-glass{background:var(--glass);color:#fff;padding:0 22px;
+         -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+         box-shadow:inset 0 0 0 .5px var(--hair),inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.18)}
+.b-glass:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- cabecera ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:128px}
+.logo{position:relative;display:block}
+.logo::before{content:"";position:absolute;inset:-34px -46px;background:radial-gradient(closest-side,rgba(14,19,27,.62),rgba(14,19,27,0));z-index:-1;transition:opacity .3s}
+.top.sol .logo::before{opacity:0}
+.logo img{height:100px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));transition:height .3s var(--ease)}
+.logo .ti{display:none;filter:none}
+.top{transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+.top.sol{background:rgba(245,242,236,.92);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 .5px 0 rgba(14,19,27,.12)}
+.top.sol .logo .cl{display:none}.top.sol .logo .ti{display:block}.top.sol .logo img{height:64px}
+.top.sol .wrap{height:84px}
+.top.sol .nav{background:rgba(14,19,27,.06);box-shadow:inset 0 0 0 .5px rgba(14,19,27,.1)}
+.top.sol .nav a{color:var(--ink2)}.top.sol .nav a:hover{background:rgba(14,19,27,.06)}
+.top.sol .nav a.on{background:var(--ink);color:#fff}
+.top.sol .b-glass{background:var(--ink);color:#fff;box-shadow:0 6px 18px rgba(14,19,27,.18)}
+
+.nav{display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(14,19,27,.28);
+     -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 0 0 .5px var(--hair)}
+.nav a{padding:10px 16px;border-radius:999px;font:500 14px/1 var(--sans);color:rgba(255,255,255,.86);transition:background .2s,color .2s}
+.nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav a.on{background:#fff;color:var(--ink)}
+.top .b{height:46px}
+.top .b .ic{width:32px;height:32px}
+@media (max-width:899px){.nav{display:none}.logo img{height:72px}.top .wrap{height:100px}.top.sol .wrap{height:80px}.top.sol .logo img{height:58px}
+  .top .b .tx{display:none}.top .b{padding:0 7px!important;width:46px;justify-content:center}}
+
+/* ---------- portada cinematográfica ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.hero picture,.hero img.fondo{position:absolute;inset:0;width:100%;height:100%}
+.hero img.fondo{object-fit:cover;object-position:50% 62%;transform:scale(1.08);animation:kb 18s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(14,19,27,.9) 0%,rgba(14,19,27,.78) 13%,rgba(14,19,27,.52) 28%,rgba(14,19,27,.3) 44%,rgba(14,19,27,.06) 54%,rgba(14,19,27,.25) 66%,rgba(14,19,27,.94) 100%)}
+.hero .cont{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-start;padding-top:calc(156px + env(safe-area-inset-top))}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(50px,7.2vw,112px);line-height:.88;letter-spacing:-.025em;max-width:9.5em;
+         text-shadow:0 2px 30px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.25)}
+.hero h1 em{font-style:italic;color:var(--acc2)}
+.hero .baj{margin-bottom:22px;max-width:34em;font-size:clamp(16px,1.5vw,19px);font-weight:400;color:rgba(255,255,255,.9)}
+.hero .acc{position:absolute;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom));z-index:3}
+.hero .acc .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero .botones{display:flex;gap:12px;flex-wrap:wrap}
+.hud{display:flex;gap:28px;color:rgba(255,255,255,.72)}
+.hud b{display:block;color:#fff;font-weight:500;margin-top:6px;letter-spacing:.08em}
+.ilus{position:absolute;right:var(--gut);top:calc(132px + env(safe-area-inset-top));z-index:3;color:rgba(255,255,255,.7)}
+.ilus-m{display:none;color:rgba(255,255,255,.6);margin-top:14px;text-align:center}
+/* entrada escalonada */
+.in{opacity:0;transform:translateY(18px);animation:sube .9s var(--ease) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+@keyframes sube{to{opacity:1;transform:none}}
+@media (max-width:767px){
+  .hero img.fondo{object-position:50% 70%}
+  .hero .cont{padding-top:calc(120px + env(safe-area-inset-top))}
+  .hero .botones{width:100%;flex-direction:column}
+  .hero .botones .b{width:100%;justify-content:center;padding:0 22px}
+  .hero .botones .b-pri .ic{position:absolute;left:8px;top:8px}
+  .hero .botones .b-pri .fl{position:absolute;right:20px}
+  .hud{display:none}
+  .ilus{display:none}.ilus-m{display:block}
+  .hero .izq{width:100%}
+}
+
+/* ---------- bento ---------- */
+.bento{background:var(--paper);color:var(--ink);padding:clamp(56px,8vw,112px) 0}
+.bento .tit{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
+.bento h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,64px);line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+.bento h2 em{color:var(--acc)}
+.bento .tit .mono{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.c{position:relative;background:#fff;border-radius:28px;padding:26px;overflow:hidden;min-height:200px;
+   box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(14,19,27,.06),0 12px 32px rgba(14,19,27,.06)}
+.c .mono{color:var(--muted)}
+.c .v{font-family:var(--serif);font-size:clamp(56px,7vw,96px);line-height:.9;letter-spacing:-.03em;margin-top:18px}
+.c .v small{font-size:.36em;letter-spacing:0;margin-left:4px}
+.c .v small.g{color:var(--muted);margin:0 .22em}
+.seg button{flex:1;border:0;background:none;font:500 13px/1 var(--sans);padding:10px 6px;border-radius:11px;color:var(--ink2);cursor:pointer;transition:background .2s,box-shadow .2s}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(14,19,27,.12),0 3px 8px rgba(14,19,27,.06)}
+.seg-tx{font-size:13.5px;color:var(--ink2);margin-top:10px;min-height:2.6em}
+.c p{color:var(--ink2);font-size:15px;margin-top:10px;max-width:24em}
+.c-a{grid-column:span 5}.c-b{grid-column:span 3}.c-c{grid-column:span 4}
+.c-d{grid-column:span 7;min-height:320px;padding:0;color:#fff;background:#222}
+.c-d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-d::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,19,27,0) 40%,rgba(14,19,27,.78))}
+.c-d .pie{position:absolute;left:26px;right:26px;bottom:24px;z-index:2}
+.c-d .pie .mono{color:rgba(255,255,255,.75)}
+.c-d .pie b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1;margin-top:8px}
+.c-e{grid-column:span 5;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.c-e .mono{color:rgba(255,255,255,.6)}
+.c-e .v em{font-style:italic;color:var(--acc2)}
+.c-e .b{align-self:flex-start;margin-top:20px}
+/* segmentado iOS para las cuotas */
+.seg{display:flex;background:var(--paper2);border-radius:14px;padding:3px;margin-top:18px}
+.seg span{flex:1;text-align:center;padding:9px 6px;border-radius:11px;font-size:13px;font-weight:500;color:var(--ink2)}
+.seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(14,19,27,.12),0 3px 8px rgba(14,19,27,.06)}
+@media (max-width:899px){.c-a,.c-b,.c-c,.c-d,.c-e{grid-column:span 12}.c{min-height:0}.c-d{min-height:260px}}
+
+.nota{background:var(--paper);color:var(--muted);text-align:center;padding:0 16px 48px;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Maceda Group"><img class="cl" src="../img/maceda_claro.png" alt="Maceda Group" width="81" height="74"><img class="ti" src="../img/maceda_tinta.png" alt="" width="81" height="74"></a>
+    <nav class="nav" aria-label="Secciones">
+      <a class="on" href="#">Inicio</a><a href="#datos">El loteo</a><a href="#">Lotes y valores</a><a href="#">Recorrer</a><a href="#">Contacto</a>
+    </nav>
+    <a class="b b-glass js-wa" href="https://wa.me/5491159651328" target="_blank" rel="noopener" style="padding:0 18px 0 7px;gap:9px">
+      <span class="ic" style="background:var(--wa)"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg></span>
+      <span class="tx">WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <picture>
+    <source media="(max-width: 767px)" srcset="../img/calle-loteo-m.webp" type="image/webp">
+    <source media="(max-width: 767px)" srcset="../img/calle-loteo-m.jpg">
+    <source srcset="../img/calle-loteo.webp" type="image/webp">
+    <img class="fondo" src="../img/calle-loteo.jpg" alt="La calle interna del loteo con galpones comerciales a los dos lados, autos estacionados y alumbrado" width="2336" height="1314" fetchpriority="high">
+  </picture>
+  <div class="ilus mono in d4">Imagen ilustrativa</div>
+  <div class="cont">
+    <div class="wrap">
+      <div class="mono in" style="color:var(--acc2)">Ruta 11, km 405, General Madariaga</div>
+      <h1 class="in d1" style="margin-top:18px">Tu empresa,<br><em>sobre la Ruta 11</em></h1>
+    </div>
+  </div>
+  <div class="acc">
+    <div class="wrap">
+      <div class="izq"><p class="baj in d2">Catorce lotes comerciales entre Cariló y Villa Gesell, frente a Saint Thomas Golf. Desde USD&nbsp;150.000, con el 40&nbsp;% de anticipo y 6 cuotas.</p>
+      <div class="botones in d3">
+        <a class="b b-pri js-wa" href="https://wa.me/5491159651328" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg></span>
+          Consultar por WhatsApp
+          <svg class="fl" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+        </a>
+        <a class="b b-glass" href="#datos">Ver lotes y valores</a>
+      </div>
+      <div class="ilus-m mono">Imagen ilustrativa</div></div>
+      <div class="hud mono in d4">
+        <div>Lotes<b>01 a 14</b></div>
+        <div>Desde<b>2.361 m²</b></div>
+        <div>Coordenadas<b>37°11′39″ S  56°57′34″ O</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bento" id="datos">
+  <div class="wrap">
+    <div class="tit">
+      <h2>Lo que <em>tenés que saber</em></h2>
+      <div class="mono">Muestra de diseño</div>
+    </div>
+    <div class="grid">
+      <div class="c c-a"><div class="mono">Lotes</div><div class="v">14</div><p>Doce de 2.361 a 2.365 m² y dos sobre la colectora, de 3.045 m², con exposición directa a la ruta.</p></div>
+      <div class="c c-b"><div class="mono">Frente</div><div class="v">37<small class="g">a</small>40<small class="g">m</small></div><p>Sobre la calle interna, ya abierta.</p></div>
+      <div class="c c-c"><div class="mono">Financiación</div><div class="v">40<small>%</small></div><p>de anticipo y 6 cuotas en tres tramos.</p>
+        <div class="seg" role="tablist" aria-label="Tramos de cuotas"><button class="on" data-t="0" role="tab">Cuotas 1 y 2</button><button data-t="1" role="tab">3 y 4</button><button data-t="2" role="tab">5 y 6</button></div><div class="seg-tx" id="segtx"></div></div>
+      <div class="c c-d"><picture><source srcset="../img/enfrente.webp" type="image/webp"><img src="../img/enfrente.jpg" alt="Enfrente, del otro lado de la ruta, los médanos y el bosque hasta el mar donde se construye Saint Thomas Golf" loading="lazy"></picture>
+        <div class="pie"><div class="mono">Enfrente</div><b>Saint Thomas Golf, más de USD 300 millones</b></div></div>
+      <div class="c c-e"><div><div class="mono">Valores desde</div><div class="v">USD <em>150.000</em></div><p style="color:rgba(255,255,255,.72)">40 % de anticipo y 6 cuotas, en dólares.</p></div>
+        <a class="b b-pri js-wa" href="https://wa.me/5491159651328" target="_blank" rel="noopener" style="height:50px">
+          <span class="ic" style="width:34px;height:34px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg></span>
+          Pedir el folleto
+          <svg class="fl" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+        </a></div>
+    </div>
+  </div>
+</section>
+<div class="nota">Muestra de la portada nueva y de un bloque. Con tu OK, el resto de la página se lleva a este mismo nivel.</div>
+
+<script>
+(function(){
+  var msj = encodeURIComponent('Hola, vi los lotes de la Ruta 11 en macedagroup.com y quiero más información.');
+  [].forEach.call(document.querySelectorAll('.js-wa'), function(a){ a.href = 'https://wa.me/5491159651328?text=' + msj; });
+  document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
+  var T = [[7.5,'1 y 2'],[10,'3 y 4'],[12.5,'5 y 6']], bs = document.querySelectorAll('.seg button'), tx = document.getElementById('segtx');
+  function seg(i){ [].forEach.call(bs, function(b,j){ b.classList.toggle('on', j===i); });
+    var p = T[i][0], v = Math.round(150000*p/100).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    tx.innerHTML = 'Cuotas ' + T[i][1] + ': <b>' + String(p).replace('.',',') + '&nbsp;%</b> del precio cada una (USD&nbsp;' + v + ' en un lote de USD&nbsp;150.000).'; }
+  [].forEach.call(bs, function(b,j){ b.addEventListener('click', function(){ seg(j); }); }); seg(0);
+  var t = document.querySelector('.top'), h = document.querySelector('.hero');
+  function f(){ t.classList.toggle('sol', window.scrollY > h.offsetHeight - 140); }
+  window.addEventListener('scroll', f, {passive:true}); f();
+})();
+</script>
+</body>
+</html>
