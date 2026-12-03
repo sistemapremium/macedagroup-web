@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131A24">
+<title>Mapa de lotes, Ruta 11 | Maceda Group</title>
+<meta name="description" content="Recorré los 14 lotes de la Ruta 11, km 405, con el GPS del celular: en qué lote estás, sus medidas y su valor.">
+<link rel="canonical" href="https://macedagroup.com/mapa/">
+<link rel="icon" type="image/png" href="../img/maceda_iso_tinta.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{ --paper:#F4F1EA; --ink:#131A24; --ink2:#3B4452; --muted:#7B756B; --accent:#B4582F; --line:rgba(19,26,36,.14); }
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; background:var(--ink); }
+  body{ font-family:'Archivo',system-ui,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; overflow:hidden; }
+  #mapa{ position:fixed; inset:0; background:#2a2f2a; }
+  .leaflet-tile-pane{ filter:saturate(.88) contrast(1.04); }
+  .leaflet-control-attribution{ font-size:9px; background:rgba(244,241,234,.75) !important; }
+  .eb{ font-stretch:122%; font-weight:500; text-transform:uppercase; letter-spacing:.2em; font-size:10px; }
+  .serif{ font-family:'Instrument Serif',Georgia,serif; font-weight:400; }
+
+  /* barra superior */
+  .barra{ position:fixed; top:calc(12px + env(safe-area-inset-top)); left:12px; right:12px; z-index:500;
+          display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:16px;
+          background:rgba(244,241,234,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+          box-shadow:0 6px 24px rgba(19,26,36,.18); }
+  .barra img{ height:30px; display:block; }
+  .barra .wa{ margin-left:auto; background:#1E8E4F; color:#fff; text-decoration:none; font:600 13px 'Archivo',sans-serif; padding:9px 14px; border-radius:999px; }
+  .barra .t{ font-family:'Instrument Serif',Georgia,serif; font-size:21px; line-height:1; }
+  .barra .eb{ color:var(--accent); margin-bottom:3px; }
+
+  /* boton GPS */
+  .gps{ position:fixed; right:12px; z-index:500; bottom:calc(var(--hoja,150px) + 14px + env(safe-area-inset-bottom));
+        display:flex; align-items:center; gap:8px; border:0; cursor:pointer; padding:12px 16px; border-radius:999px;
+        background:var(--ink); color:var(--paper); font:600 13px 'Archivo',sans-serif; letter-spacing:.02em;
+        box-shadow:0 6px 20px rgba(19,26,36,.35); transition:bottom .25s ease; }
+  .gps svg{ width:18px; height:18px; }
+  .gps.on{ background:var(--accent); }
+
+  /* hoja inferior */
+  .hoja{ position:fixed; left:0; right:0; bottom:0; z-index:600; background:var(--paper);
+         border-radius:22px 22px 0 0; padding:10px 20px calc(18px + env(safe-area-inset-bottom));
+         box-shadow:0 -8px 30px rgba(19,26,36,.25); }
+  .hoja .tira{ width:38px; height:4px; border-radius:4px; background:rgba(19,26,36,.18); margin:0 auto 12px; }
+  .estado{ display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+  .estado .punto{ width:10px; height:10px; border-radius:50%; background:#9aa0a6; flex:none; }
+  .estado .punto.vivo{ background:#2f7cf6; box-shadow:0 0 0 4px rgba(47,124,246,.2); }
+  .estado .txt{ font-size:14px; color:var(--ink2); }
+  .estado .txt b{ color:var(--ink); font-weight:600; }
+  .ficha{ padding-top:14px; display:grid; grid-template-columns:auto 1fr; gap:4px 18px; align-items:end; }
+  .ficha .n{ grid-row:span 2; font-family:'Instrument Serif',Georgia,serif; font-size:58px; line-height:.8; }
+  .ficha .n small{ display:block; font-family:'Archivo',sans-serif; font-size:10px; letter-spacing:.2em; font-stretch:122%;
+                   text-transform:uppercase; color:var(--muted); margin-bottom:8px; font-weight:500; }
+  .ficha .v{ font-family:'Instrument Serif',Georgia,serif; font-size:26px; line-height:1; }
+  .ficha .d{ font-size:13px; color:var(--ink2); }
+  .ficha .res{ font-size:13px; color:var(--accent); font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+  .ayuda{ padding-top:14px; font-size:14px; color:var(--ink2); line-height:1.45; }
+  .ayuda b{ color:var(--ink); }
+
+  /* numeros sobre el mapa */
+  .num{ font-family:'Instrument Serif',Georgia,serif; font-size:var(--num,22px); color:#fff; text-align:center; line-height:26px;
+        text-shadow:0 1px 6px rgba(0,0,0,.65); pointer-events:none; }
+  .num.res{ color:rgba(255,255,255,.72); }
+  .ing{ font-size:calc(var(--num,22px) * .42) !important; }
+  .med{ display:none; font:600 10.5px 'Archivo',sans-serif; color:#fff; background:rgba(19,26,36,.72); padding:1px 5px;
+        border-radius:4px; white-space:nowrap; text-align:center; width:max-content; margin:0 auto; pointer-events:none;
+        font-variant-numeric:tabular-nums; }
+  #mapa.ver-med .med{ display:block; }
+  .medidas{ grid-column:1 / -1; margin-top:12px; padding-top:10px; border-top:1px solid var(--line);
+            display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; }
+  .medidas div{ display:flex; justify-content:space-between; gap:8px; font-size:12.5px; color:var(--ink2); }
+  .medidas div b{ color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .medidas .nota{ grid-column:1 / -1; display:block; font-size:11.5px; color:var(--muted); }
+  .yo{ width:18px; height:18px; border-radius:50%; background:#2f7cf6; border:3px solid #fff; box-shadow:0 0 0 6px rgba(47,124,246,.25), 0 2px 8px rgba(0,0,0,.4); }
+  .ing{ font:600 10px 'Archivo',sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#fff; white-space:nowrap;
+        text-shadow:0 1px 5px rgba(0,0,0,.7); pointer-events:none; }
+</style>
+</head>
+<body>
+<div id="mapa"></div>
+
+<header class="barra">
+  <a href="../" aria-label="Volver a macedagroup.com"><img src="../img/maceda_tinta.png" alt="Maceda Group"></a>
+  <div><div class="eb">Ruta 11</div><div class="t">Recorrido de lotes</div></div>
+  <a class="wa" href="https://wa.me/5491159651328?text=Hola%2C%20estoy%20mirando%20el%20mapa%20de%20lotes%20de%20la%20Ruta%2011%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Consultar</a>
+</header>
+
+<button id="gps" class="gps" type="button" aria-label="Mostrar dónde estoy">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+  <span>Dónde estoy</span>
+</button>
+
+<section id="hoja" class="hoja">
+  <div class="tira"></div>
+  <div class="estado"><span id="punto" class="punto"></span><span id="estado" class="txt">Tocá <b>Dónde estoy</b> para ver en qué lote estás parado.</span></div>
+  <div id="cuerpo" class="ayuda">Tocá un lote para ver su superficie y su valor. Catorce lotes sobre la calle interna (calzada de 8 metros), entre Cariló y Villa Gesell.</div>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="lotes.js"></script>
+<script>
+(function(){
+  var F = window.LOTES.features;
+  var mapa = L.map('mapa', { zoomControl:false, attributionControl:true, tap:true, zoomSnap:0.25, zoomDelta:0.5 });
+  function tamNumeros(){
+    var z = mapa.getZoom(), el = document.getElementById('mapa');
+    el.style.setProperty('--num', (z >= 18.5 ? 26 : z >= 18 ? 22 : z >= 17.5 ? 19 : z >= 17 ? 16 : z >= 16.5 ? 14 : 0) + 'px');
+    el.classList.toggle('ver-med', z >= 18);
+  }
+  mapa.on('zoomend', tamNumeros);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxNativeZoom:17, maxZoom:20, attribution:'Imágenes: Esri, Maxar, Earthstar Geographics'
+  }).addTo(mapa);
+
+  var fmt = function(v){ return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var ll = function(c){ return [c[1], c[0]]; };
+  var capas = {}, sel = null, parcela = null;
+
+  F.forEach(function(f){
+    var p = f.properties, g = f.geometry;
+    if (p.tipo === 'calle') L.polygon(g.coordinates[0].map(ll), {stroke:false, fillColor:'#E9E2D3', fillOpacity:.22, interactive:false}).addTo(mapa);
+    if (p.tipo === 'franja') L.polygon(g.coordinates[0].map(ll), {color:'#B4582F', weight:1, fillColor:'#B4582F', fillOpacity:.32, interactive:false}).addTo(mapa);
+    if (p.tipo === 'eje') L.polyline(g.coordinates.map(ll), {color:'#fff', weight:1.4, opacity:.8, dashArray:'6 6', interactive:false}).addTo(mapa);
+    if (p.tipo === 'parcela') parcela = L.polygon(g.coordinates[0].map(ll), {color:'#fff', weight:2.6, fill:false, interactive:false}).addTo(mapa);
+    if (p.tipo === 'ingreso') L.marker(ll(g.coordinates), {interactive:false, icon:L.divIcon({className:'', html:'<div class="ing">Ingreso</div>', iconSize:[70,14], iconAnchor:[35,7]})}).addTo(mapa);
+    if (p.tipo === 'medida') L.marker(ll(g.coordinates), {interactive:false, icon:L.divIcon({className:'',
+        html:'<div class="med" style="transform:rotate('+p.ang+'deg)">'+p.txt+'</div>', iconSize:[60,16], iconAnchor:[30,8]})}).addTo(mapa);
+  });
+  F.forEach(function(f){
+    var p = f.properties; if (p.tipo !== 'lote') return;
+    var res = p.estado === 'reservado';
+    var base = {color:'#fff', weight:1.6, fillColor: res ? '#131A24' : '#ffffff', fillOpacity: res ? .5 : .1};
+    var pol = L.polygon(f.geometry.coordinates[0].map(ll), base).addTo(mapa);
+    pol._base = base; pol._p = p;
+    pol.on('click', function(){ elegir(p.n, true); });
+    capas[p.n] = pol;
+    L.marker(ll(p.centro), {interactive:false, icon:L.divIcon({className:'', html:'<div class="num'+(res?' res':'')+'">'+p.n+'</div>', iconSize:[40,26], iconAnchor:[20,13]})}).addTo(mapa);
+  });
+  mapa.fitBounds(parcela.getBounds(), {paddingTopLeft:[8,96], paddingBottomRight:[8,170]});
+  tamNumeros();
+
+  function elegir(n, desdeToque){
+    if (sel && capas[sel]) capas[sel].setStyle(capas[sel]._base);
+    sel = n; var pol = capas[n]; if (!pol) return;
+    pol.setStyle({fillColor:'#B4582F', fillOpacity:.45, color:'#fff', weight:2.4});
+    var p = pol._p, c = document.getElementById('cuerpo');
+    c.className = 'ficha';
+    c.innerHTML = '<div class="n"><small>Lote</small>'+p.n+'</div>' +
+      (p.estado === 'reservado'
+        ? '<div class="res">Reservado</div><div class="d">'+p.sup+' m²</div>'
+        : '<div class="v">USD '+fmt(p.precio)+'</div><div class="d">'+p.sup+' m², anticipo del 40 % y 6 cuotas</div>') +
+      '<div class="medidas">' + p.medidas.map(function(m){ return '<div><span>'+m[0]+'</span><b>'+m[1]+'</b></div>'; }).join('') +
+      '<span class="nota">Los costados son oblicuos: el fondo en línea recta es de 59,13 m.</span></div>';
+    altoHoja();
+  }
+
+  // --- ubicacion en vivo ---
+  var yo = null, circ = null, siguiendo = false, primera = true;
+  function dentro(pt, anillo){            // pt = [lon, lat]
+    var x = pt[0], y = pt[1], ok = false;
+    for (var i = 0, j = anillo.length - 1; i < anillo.length; j = i++){
+      var xi = anillo[i][0], yi = anillo[i][1], xj = anillo[j][0], yj = anillo[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) ok = !ok;
+    }
+    return ok;
+  }
+  function distAlPredio(lat, lon){
+    var anillo = F.filter(function(f){ return f.properties.tipo === 'parcela'; })[0].geometry.coordinates[0];
+    var k = Math.cos(lat * Math.PI / 180) * 111320, best = 1e12;
+    for (var i = 0; i < anillo.length - 1; i++){
+      var ax = (anillo[i][0]-lon)*k, ay = (anillo[i][1]-lat)*110950, bx = (anillo[i+1][0]-lon)*k, by = (anillo[i+1][1]-lat)*110950;
+      var dx = bx-ax, dy = by-ay, t = Math.max(0, Math.min(1, -(ax*dx+ay*dy)/(dx*dx+dy*dy)));
+      var px = ax+t*dx, py = ay+t*dy; best = Math.min(best, Math.sqrt(px*px+py*py));
+    }
+    return best;
+  }
+  function enPos(pos){
+    var lat = pos.coords.latitude, lon = pos.coords.longitude, acc = Math.round(pos.coords.accuracy || 0);
+    var at = [lat, lon];
+    if (!yo){
+      yo = L.marker(at, {icon:L.divIcon({className:'', html:'<div class="yo"></div>', iconSize:[18,18], iconAnchor:[9,9]}), zIndexOffset:1000}).addTo(mapa);
+      circ = L.circle(at, {radius:acc, color:'#2f7cf6', weight:1, fillColor:'#2f7cf6', fillOpacity:.12, interactive:false}).addTo(mapa);
+    } else { yo.setLatLng(at); circ.setLatLng(at).setRadius(acc); }
+    var lote = null;
+    F.forEach(function(f){ if (f.properties.tipo === 'lote' && dentro([lon, lat], f.geometry.coordinates[0])) lote = f.properties.n; });
+    var enPredio = dentro([lon, lat], F.filter(function(f){ return f.properties.tipo === 'parcela'; })[0].geometry.coordinates[0]);
+    var e = document.getElementById('estado');
+    document.getElementById('punto').className = 'punto vivo';
+    if (lote){ e.innerHTML = 'Estás en el <b>lote '+lote+'</b>' + (acc ? ' <span style="color:#7B756B">(precisión '+acc+' m)</span>' : ''); if (sel !== lote) elegir(lote); }
+    else if (enPredio){ e.innerHTML = 'Estás sobre la <b>calle interna</b>'; }
+    else { var d = distAlPredio(lat, lon); e.innerHTML = 'Estás a <b>'+(d < 1000 ? Math.round(d)+' m' : (d/1000).toFixed(1).replace('.', ',')+' km')+'</b> del predio'; }
+    if (primera){ primera = false; if (enPredio || distAlPredio(lat, lon) < 1500) mapa.setView(at, Math.max(mapa.getZoom(), 18)); }
+  }
+  function enError(err){
+    document.getElementById('estado').innerHTML = 'No pudimos leer tu ubicación. Activá el GPS y dale permiso al navegador.';
+    document.getElementById('gps').classList.remove('on'); siguiendo = false;
+  }
+  document.getElementById('gps').addEventListener('click', function(){
+    if (!navigator.geolocation){ enError(); return; }
+    if (!siguiendo){
+      siguiendo = true; this.classList.add('on');
+      document.getElementById('estado').innerHTML = 'Buscando tu ubicación…';
+      navigator.geolocation.watchPosition(enPos, enError, {enableHighAccuracy:true, maximumAge:2000, timeout:20000});
+    } else if (yo){ mapa.setView(yo.getLatLng(), Math.max(mapa.getZoom(), 18)); }
+  });
+  window.simular = function(lat, lon, acc){ enPos({coords:{latitude:lat, longitude:lon, accuracy:acc || 6}}); };
+
+  function altoHoja(){ document.documentElement.style.setProperty('--hoja', document.getElementById('hoja').offsetHeight + 'px'); }
+  altoHoja(); window.addEventListener('resize', altoHoja);
+  if (window.ResizeObserver) new ResizeObserver(altoHoja).observe(document.getElementById('hoja'));
+})();
+</script>
+</body>
+</html>
