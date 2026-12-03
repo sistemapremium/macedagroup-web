@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/loteo-aereo-m.webp" media="(max-width: 899px)">
-<link rel="preload" as="image" href="img/loteo-aereo.webp" media="(min-width: 900px)">
+<link rel="preload" as="image" href="img/loteo-aereo-169.webp" media="(min-width: 900px)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://macedagroup.com/#org","name":"Maceda Group","url":"https://macedagroup.com/",
@@ -49,7 +49,7 @@ a{color:inherit}
 .eb{font-stretch:122%;font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:11px}
 .serif{font-family:var(--serif);font-weight:400}
 .it{font-style:italic}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.4vw,58px);line-height:1.02;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.4vw,58px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
 h2 .it{color:var(--accent)}
 .lead{font-size:clamp(17px,1.6vw,19px);color:var(--ink2);max-width:40em;margin-top:18px}
 section{padding:clamp(64px,10vw,120px) 0}
@@ -88,12 +88,13 @@ section{padding:clamp(64px,10vw,120px) 0}
 /* portada */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--paper);background:var(--ink);overflow:hidden;padding:0}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
-.hero picture img{object-fit:cover;object-position:50% 88%}
+.hero picture img{object-fit:cover;object-position:62% 50%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,26,36,.78) 0%,rgba(19,26,36,.5) 38%,rgba(19,26,36,0) 62%),linear-gradient(180deg,rgba(19,26,36,.55) 0%,rgba(19,26,36,0) 22%,rgba(19,26,36,0) 45%,rgba(19,26,36,.8) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(36px,7vw,80px);padding-top:120px}
 .hero .eb{color:var(--accent2)}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8.4vw,104px);line-height:.95;letter-spacing:-.015em;margin-top:14px;max-width:8.6em}
-.hero p{max-width:30em}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.6vw,96px);line-height:.95;letter-spacing:-.015em;margin-top:14px;max-width:6.4em}
+.hero p{max-width:26em}
+@media (min-width:900px){.hero .wrap>*{max-width:42vw}}
 .hero h1 .it{color:var(--accent2)}
 .hero p{font-size:clamp(17px,1.8vw,21px);max-width:34em;margin-top:22px;color:rgba(244,241,234,.92)}
 .hero .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -168,7 +169,7 @@ section{padding:clamp(64px,10vw,120px) 0}
 .plano{background:var(--paper);border-radius:18px;padding:18px;position:sticky;top:88px}
 .plano svg{width:100%;height:auto;display:block}
 .plano .lote{cursor:pointer;transition:fill .15s ease}
-.plano .lote:hover{fill:#C9BFAD!important}
+.plano .lote:not(.res):hover{fill:#C9BFAD!important}
 .plano .lote.sel{fill:var(--ink)!important}
 .plano text.sel{fill:var(--paper)!important}
 .plano .lote:focus{outline:none}
@@ -183,7 +184,7 @@ section{padding:clamp(64px,10vw,120px) 0}
 .tabla td.p{font-weight:600}
 .tabla tr{transition:background .15s ease}
 .tabla tbody tr{cursor:pointer}
-.tabla tbody tr:hover,.tabla tbody tr.sel{background:rgba(180,88,47,.1)}
+.tabla tbody tr:hover,.tabla tbody tr.sel{background:rgba(19,26,36,.07)}
 .tabla tr.res td{color:var(--muted)}
 .tabla .tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .cond{font-size:13.5px;color:var(--ink2);margin-top:12px}
@@ -211,6 +212,7 @@ section{padding:clamp(64px,10vw,120px) 0}
 .hoy figure picture,.rec .tel picture{display:block;width:100%;height:100%}
 .hoy figure img{width:100%;height:100%;object-fit:cover}
 .hoy figcaption{position:absolute;left:12px;bottom:12px;background:rgba(19,26,36,.78);color:var(--paper);padding:6px 10px;border-radius:8px;letter-spacing:.08em;white-space:nowrap}
+@media (max-width:699px){.hoy figcaption{font-size:9.5px;font-stretch:100%;letter-spacing:.04em;left:8px;bottom:8px;padding:5px 7px}}
 @media (max-width:699px){.hoy .fotos{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;height:auto}
   .hoy figure:first-child{grid-row:auto;grid-column:span 2;aspect-ratio:4/5}.hoy figure{aspect-ratio:1}}
 
@@ -236,7 +238,7 @@ section{padding:clamp(64px,10vw,120px) 0}
 .rec .tel img{width:100%;height:100%;object-fit:cover;object-position:top}
 .rec .tel .marca{position:absolute;left:16px;right:16px;bottom:16px;background:var(--paper);color:var(--ink);border-radius:16px;padding:14px 16px}
 .rec .tel .marca b{font-family:var(--serif);font-weight:400;font-size:26px}
-@media (max-width:859px){.rec .grid{grid-template-columns:1fr}.rec .tel{max-height:440px}}
+@media (max-width:859px){.rec .grid{grid-template-columns:1fr}.rec .tel{width:min(100%,260px)}}
 
 /* contacto */
 .con .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,72px);align-items:start}
@@ -300,8 +302,8 @@ footer .legal{grid-column:1/-1;font-size:12.5px;color:rgba(244,241,234,.66);bord
   <picture>
     <source media="(max-width: 899px)" srcset="img/loteo-aereo-m.webp" type="image/webp">
     <source media="(max-width: 899px)" srcset="img/loteo-aereo-m.jpg">
-    <source srcset="img/loteo-aereo.webp" type="image/webp">
-    <img src="img/loteo-aereo.jpg" alt="El loteo terminado sobre la foto aérea del predio: catorce galpones a los dos lados de la calle interna, la Ruta 11 y el mar al fondo" width="2200" height="2315" fetchpriority="high">
+    <source srcset="img/loteo-aereo-169.webp" type="image/webp">
+    <img src="img/loteo-aereo-169.jpg" alt="El loteo terminado sobre la foto aérea del predio: catorce galpones a los dos lados de la calle interna entoscada" width="2200" height="1238" fetchpriority="high">
   </picture>
   <div class="wrap">
     <div class="eb">Ruta 11, km 405, General Madariaga</div>
@@ -597,15 +599,14 @@ footer .legal{grid-column:1/-1;font-size:12.5px;color:rgba(244,241,234,.66);bord
   var capas = {}, nums = {};
   lotes.forEach(function(f){
     var p = f.properties, res = p.estado === 'reservado';
-    var pol = el('polygon', {points: pts(f.geometry.coordinates[0]), fill: res ? '#B4582F' : '#D9D2C3', stroke: '#F4F1EA', 'stroke-width': 1.1, 'class': 'lote', tabindex: 0,
+    var pol = el('polygon', {points: pts(f.geometry.coordinates[0]), fill: res ? '#B4582F' : '#D9D2C3', stroke: '#F4F1EA', 'stroke-width': 1.1, 'class': res ? 'lote res' : 'lote', tabindex: 0,
                              'aria-label': 'Lote ' + p.n + (res ? ', reservado' : ', USD ' + fmt(p.precio))});
     pol.addEventListener('click', function(){ marcar(p.n, true); });
     pol.addEventListener('keydown', function(e){ if (e.key === 'Enter') marcar(p.n, true); });
     capas[p.n] = pol;
     var c = P(p.centro);
-    var t = el('text', {x: c[0], y: c[1] + (res ? 1 : 4), 'text-anchor': 'middle', 'font-family': 'Instrument Serif, Georgia, serif', 'font-size': 13, fill: res ? '#F4F1EA' : '#131A24', 'pointer-events': 'none'});
+    var t = el('text', {x: c[0], y: c[1] + 4, 'text-anchor': 'middle', 'font-family': 'Instrument Serif, Georgia, serif', 'font-size': 13, fill: res ? '#F4F1EA' : '#131A24', 'pointer-events': 'none'});
     t.textContent = p.n; nums[p.n] = t;
-    if (res){ var r2 = el('text', {x: c[0], y: c[1] + 9, 'text-anchor': 'middle', 'font-family': 'Archivo, sans-serif', 'font-size': 5.2, 'letter-spacing': '.8', 'font-weight': 600, fill: '#F4F1EA', 'pointer-events': 'none'}); r2.textContent = 'RESERVADO'; }
   });
   if (franja) el('polygon', {points: pts(franja.geometry.coordinates[0]), fill: 'url(#fr)', 'pointer-events': 'none'});
   if (eje){ el('polyline', {points: pts(eje.geometry.coordinates), fill: 'none', stroke: '#131A24', 'stroke-width': .6, 'stroke-dasharray': '3 3', opacity: .5}); }
@@ -619,7 +620,7 @@ footer .legal{grid-column:1/-1;font-size:12.5px;color:rgba(244,241,234,.66);bord
   var actual = null;
   function ejemplo(p){
     var e = document.getElementById('ejemplo'); if (!e) return;
-    var v = p.precio, f = function(x){ return 'USD ' + fmt(Math.round(x)); };
+    var v = p.precio, f = function(x){ return 'USD&nbsp;' + fmt(Math.round(x)); };
     e.innerHTML = 'Ejemplo, lote ' + p.n + ' de ' + f(v) + ': anticipo de <b>' + f(v * .4) + '</b> y cuotas de <b>' + f(v * .075) + '</b>, <b>' + f(v * .1) + '</b> y <b>' + f(v * .125) + '</b> (dos de cada una).';
   }
   function marcar(n, desdePlano){

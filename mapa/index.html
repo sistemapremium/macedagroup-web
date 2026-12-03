@@ -71,6 +71,7 @@
         border-radius:4px; white-space:nowrap; text-align:center; width:max-content; margin:0 auto; pointer-events:none;
         font-variant-numeric:tabular-nums; }
   #mapa.ver-med .med{ display:block; }
+  #mapa.sin-num .ing, #mapa.sin-res .num small{ display:none; }
   .medidas{ grid-column:1 / -1; margin-top:12px; padding-top:10px; border-top:1px solid var(--line);
             display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; }
   .medidas div{ display:flex; justify-content:space-between; gap:8px; font-size:12.5px; color:var(--ink2); }
@@ -111,6 +112,8 @@
     var z = mapa.getZoom(), el = document.getElementById('mapa');
     el.style.setProperty('--num', (z >= 18.5 ? 26 : z >= 18 ? 22 : z >= 17.5 ? 19 : z >= 17 ? 16 : z >= 16.5 ? 14 : 0) + 'px');
     el.classList.toggle('ver-med', z >= 18);
+    el.classList.toggle('sin-num', z < 16.5);
+    el.classList.toggle('sin-res', z < 18);
   }
   mapa.on('zoomend', tamNumeros);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -142,6 +145,7 @@
     L.marker(ll(p.centro), {interactive:false, icon:L.divIcon({className:'', html:'<div class="num'+(res?' res':'')+'">'+p.n+(res?'<small>Reservado</small>':'')+'</div>', iconSize:[80,26], iconAnchor:[40,13]})}).addTo(mapa);
   });
   mapa.fitBounds(parcela.getBounds(), {paddingTopLeft:[8,96], paddingBottomRight:[8,170]});
+  if (mapa.getZoom() < 17) mapa.setView(parcela.getBounds().getCenter(), 17);
   tamNumeros();
 
   function elegir(n, desdeToque){
