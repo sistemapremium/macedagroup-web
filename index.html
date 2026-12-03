@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/predio-aereo-m.webp" media="(max-width: 899px)">
-<link rel="preload" as="image" href="img/predio-aereo.webp" media="(min-width: 900px)">
+<link rel="preload" as="image" href="img/loteo-aereo-m.webp" media="(max-width: 899px)">
+<link rel="preload" as="image" href="img/loteo-aereo.webp" media="(min-width: 900px)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://macedagroup.com/#org","name":"Maceda Group","url":"https://macedagroup.com/",
@@ -41,7 +41,7 @@
   --gut:clamp(16px,5vw,64px); --max:1180px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -88,16 +88,24 @@ section{padding:clamp(64px,10vw,120px) 0}
 /* portada */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--paper);background:var(--ink);overflow:hidden;padding:0}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
-.hero picture img{object-fit:cover;object-position:50% 62%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,26,36,.55) 0%,rgba(19,26,36,0) 22%,rgba(19,26,36,0) 42%,rgba(19,26,36,.86) 100%)}
+.hero picture img{object-fit:cover;object-position:50% 88%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,26,36,.78) 0%,rgba(19,26,36,.5) 38%,rgba(19,26,36,0) 62%),linear-gradient(180deg,rgba(19,26,36,.55) 0%,rgba(19,26,36,0) 22%,rgba(19,26,36,0) 45%,rgba(19,26,36,.8) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(36px,7vw,80px);padding-top:120px}
 .hero .eb{color:var(--accent2)}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8.4vw,104px);line-height:.95;letter-spacing:-.015em;margin-top:14px;max-width:12em}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8.4vw,104px);line-height:.95;letter-spacing:-.015em;margin-top:14px;max-width:8.6em}
+.hero p{max-width:30em}
 .hero h1 .it{color:var(--accent2)}
 .hero p{font-size:clamp(17px,1.8vw,21px);max-width:34em;margin-top:22px;color:rgba(244,241,234,.92)}
 .hero .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero .pie{position:absolute;right:var(--gut);bottom:14px;z-index:2;font-size:11px;color:rgba(244,241,234,.6)}
-@media (max-width:599px){.hero .pie{display:none}}
+.hero .pie{position:absolute;right:var(--gut);bottom:14px;z-index:2;font-size:11.5px;color:rgba(244,241,234,.72)}
+@media (max-width:899px){
+  .hero{display:block;min-height:0;padding:0}
+  .hero picture{position:relative;display:block;height:auto;aspect-ratio:1000/903}
+  .hero picture img{position:absolute;object-position:50% 50%}
+  .hero::after{inset:0 0 auto 0;height:calc(100vw * .903);background:linear-gradient(180deg,rgba(19,26,36,.5) 0%,rgba(19,26,36,0) 24%,rgba(19,26,36,0) 70%,rgba(19,26,36,1) 100%)}
+  .hero .wrap{padding-top:8px}
+  .hero .pie{position:absolute;left:var(--gut);right:auto;bottom:auto;top:calc(100vw * .903 - 34px);font-size:11px}
+}
 
 /* cifras */
 .cifras{background:var(--ink);color:var(--paper);padding:0}
@@ -160,13 +168,15 @@ section{padding:clamp(64px,10vw,120px) 0}
 .plano{background:var(--paper);border-radius:18px;padding:18px;position:sticky;top:88px}
 .plano svg{width:100%;height:auto;display:block}
 .plano .lote{cursor:pointer;transition:fill .15s ease}
-.plano .lote:hover,.plano .lote.sel{fill:var(--accent)!important}
+.plano .lote:hover{fill:#C9BFAD!important}
+.plano .lote.sel{fill:var(--ink)!important}
+.plano text.sel{fill:var(--paper)!important}
 .plano .lote:focus{outline:none}
 .plano .ley{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--ink2);margin-top:12px}
 .plano .ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media (max-width:899px){.plano{position:static}}
 .tabla{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.tabla th{text-align:left;font-stretch:122%;font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;color:var(--muted);padding:0 10px 12px 0;border-bottom:1px solid var(--ink)}
+.tabla th{text-align:left;font-stretch:122%;font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;color:var(--ink2);padding:0 10px 12px 0;border-bottom:1px solid var(--ink)}
 .tabla td{padding:13px 10px 13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .tabla td:first-child{font-family:var(--serif);font-size:24px;line-height:1;width:54px}
 .tabla td.r,.tabla th.r{text-align:right;padding-right:0}
@@ -176,7 +186,9 @@ section{padding:clamp(64px,10vw,120px) 0}
 .tabla tbody tr:hover,.tabla tbody tr.sel{background:rgba(180,88,47,.1)}
 .tabla tr.res td{color:var(--muted)}
 .tabla .tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.cond{font-size:13.5px;color:var(--ink2);margin-top:18px}
+.cond{font-size:13.5px;color:var(--ink2);margin-top:12px}
+.ej{margin-top:18px;font-size:15px;color:var(--ink);background:var(--paper);border-left:3px solid var(--accent);padding:12px 14px;border-radius:0 10px 10px 0}
+.ej b{font-variant-numeric:tabular-nums}
 .cuotas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
 .cuotas div{background:var(--paper);border-radius:12px;padding:14px}
 .cuotas .v{font-family:var(--serif);font-size:clamp(22px,6.2vw,28px);line-height:1;white-space:nowrap}
@@ -198,14 +210,18 @@ section{padding:clamp(64px,10vw,120px) 0}
 .hoy figure:first-child{grid-row:span 2}
 .hoy figure picture,.rec .tel picture{display:block;width:100%;height:100%}
 .hoy figure img{width:100%;height:100%;object-fit:cover}
-.hoy figcaption{position:absolute;left:12px;bottom:12px;background:rgba(19,26,36,.78);color:var(--paper);padding:6px 10px;border-radius:8px}
+.hoy figcaption{position:absolute;left:12px;bottom:12px;background:rgba(19,26,36,.78);color:var(--paper);padding:6px 10px;border-radius:8px;letter-spacing:.08em;white-space:nowrap}
 @media (max-width:699px){.hoy .fotos{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;height:auto}
   .hoy figure:first-child{grid-row:auto;grid-column:span 2;aspect-ratio:4/5}.hoy figure{aspect-ratio:1}}
 
 /* el desarrollo */
 .des ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,64px);margin-top:40px}
-.des li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:20px 0;border-top:1px solid var(--line)}
-.des .n{font-family:var(--serif);font-size:20px;color:var(--accent)}
+.des li{position:relative;padding:20px 0 20px 26px;border-top:1px solid var(--line)}
+.des li::before{content:"";position:absolute;left:0;top:29px;width:9px;height:9px;background:var(--accent);border-radius:2px}
+.des .vis{position:relative;margin-top:40px;border-radius:18px;overflow:hidden;aspect-ratio:16/8;background:var(--paper2)}
+.des .vis picture,.des .vis img{display:block;width:100%;height:100%;object-fit:cover}
+.des .vis figcaption{position:absolute;right:12px;bottom:10px;color:#fff;background:rgba(19,26,36,.55);padding:4px 8px;border-radius:6px;font-size:10px}
+@media (max-width:699px){.des .vis{aspect-ratio:4/3}}
 .des b{font-weight:600}
 @media (max-width:699px){.des ol{grid-template-columns:1fr}}
 
@@ -216,8 +232,8 @@ section{padding:clamp(64px,10vw,120px) 0}
 .rec h2 .it{color:var(--accent2)}
 .rec p{color:rgba(244,241,234,.86);margin-top:18px;max-width:30em}
 .rec .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.rec .tel{border-radius:28px;overflow:hidden;border:1px solid rgba(244,241,234,.16);aspect-ratio:4/5;max-height:560px;position:relative;background:#2a2f2a}
-.rec .tel img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.rec .tel{display:block;justify-self:center;width:min(100%,320px);border-radius:34px;overflow:hidden;border:8px solid #2A313C;aspect-ratio:390/844;position:relative;background:#2a2f2a;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.rec .tel img{width:100%;height:100%;object-fit:cover;object-position:top}
 .rec .tel .marca{position:absolute;left:16px;right:16px;bottom:16px;background:var(--paper);color:var(--ink);border-radius:16px;padding:14px 16px}
 .rec .tel .marca b{font-family:var(--serif);font-weight:400;font-size:26px}
 @media (max-width:859px){.rec .grid{grid-template-columns:1fr}.rec .tel{max-height:440px}}
@@ -245,7 +261,7 @@ footer .lema{font-family:var(--serif);font-size:clamp(26px,3vw,34px);line-height
 footer .lema i{color:var(--accent2)}
 footer .datos{font-size:13.5px;color:rgba(244,241,234,.7);text-align:right;display:grid;gap:4px}
 footer .datos a{color:var(--paper)}
-footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border-top:1px solid rgba(244,241,234,.12);padding-top:18px}
+footer .legal{grid-column:1/-1;font-size:12.5px;color:rgba(244,241,234,.66);border-top:1px solid rgba(244,241,234,.12);padding-top:18px}
 @media (max-width:699px){footer .wrap{grid-template-columns:1fr}footer .datos{text-align:left}}
 
 /* boton flotante de WhatsApp */
@@ -282,12 +298,13 @@ footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border
 <main>
 <section class="hero" id="inicio">
   <picture>
-    <source media="(max-width: 899px)" srcset="img/predio-aereo-m.webp" type="image/webp">
-    <source srcset="img/predio-aereo.webp" type="image/webp">
-    <img src="img/predio-aereo.jpg" alt="Foto aérea del predio sobre la Ruta 11, con la calle interna abierta, el bosque de Cariló y el mar al fondo" width="2000" height="1896" fetchpriority="high">
+    <source media="(max-width: 899px)" srcset="img/loteo-aereo-m.webp" type="image/webp">
+    <source media="(max-width: 899px)" srcset="img/loteo-aereo-m.jpg">
+    <source srcset="img/loteo-aereo.webp" type="image/webp">
+    <img src="img/loteo-aereo.jpg" alt="El loteo terminado sobre la foto aérea del predio: catorce galpones a los dos lados de la calle interna, la Ruta 11 y el mar al fondo" width="2200" height="2315" fetchpriority="high">
   </picture>
   <div class="wrap">
-    <div class="eb">Ruta 11 · km 405 · General Madariaga</div>
+    <div class="eb">Ruta 11, km 405, General Madariaga</div>
     <h1>Catorce lotes <span class="it">sobre la Ruta 11</span></h1>
     <p>Lotes comerciales y de servicios entre Cariló y Villa Gesell, frente a Saint Thomas Golf. Desde USD 150.000, con el 40&nbsp;% de anticipo y 6 cuotas.</p>
     <div class="acc">
@@ -298,14 +315,14 @@ footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border
       <a class="btn btn-ghost" href="#lotes">Ver lotes y valores</a>
     </div>
   </div>
-  <div class="pie">El predio desde el aire, con la calle interna ya abierta</div>
+  <div class="pie">Imagen ilustrativa del loteo terminado, sobre la foto aérea real del predio</div>
 </section>
 
 <section class="cifras" aria-label="El loteo en números">
   <div class="wrap">
     <div class="c"><div class="v">14</div><div class="e eb">Lotes</div></div>
-    <div class="c"><div class="v">2.365 <small>m²</small></div><div class="e eb">Desde, cada lote</div></div>
-    <div class="c"><div class="v">40 <small>m</small></div><div class="e eb">De frente</div></div>
+    <div class="c"><div class="v">2.361 <small>m²</small></div><div class="e eb">Desde, cada lote</div></div>
+    <div class="c"><div class="v">37 a 40 <small>m</small></div><div class="e eb">De frente</div></div>
     <div class="c"><div class="v"><small>USD</small> 150.000</div><div class="e eb">Valores desde</div></div>
   </div>
 </section>
@@ -358,8 +375,8 @@ footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border
 <section class="usos" id="usos">
   <div class="wrap">
     <div class="sec-eb eb">Para tu empresa</div>
-    <h2>Un lugar pensado <span class="it">para crecer</span></h2>
-    <p class="lead">Lotes de uso comercial y de servicios, amplios y regulares, para el que quiere estar donde pasa la gente.</p>
+    <h2>Tu negocio, <span class="it">donde pasa la gente</span></h2>
+    <p class="lead">Lotes de uso comercial y de servicios, amplios y regulares, sobre la ruta que une toda la costa.</p>
     <ol>
       <li><span class="n">01</span><span class="t">Comercio y showroom</span><span class="d">Locales y salones de venta con la ruta como vidriera.</span></li>
       <li><span class="n">02</span><span class="t">Servicios de ruta</span><span class="d">Todo lo que necesita el que viaja y el que trabaja en la costa.</span></li>
@@ -369,7 +386,7 @@ footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border
     </ol>
     <div class="frent">
       <div class="v">3.045 <small>m²</small></div>
-      <div><b>Los dos lotes del frente</b> dan a la colectora, con exposición directa a la Ruta 11. Los otros doce tienen 40 metros de frente sobre la calle interna y alrededor de 2.365&nbsp;m².</div>
+      <div><b>Los dos lotes del frente</b> dan a la colectora, con exposición directa a la Ruta 11. Los otros doce tienen de 37 a 40 metros de frente sobre la calle interna y alrededor de 2.365&nbsp;m².</div>
     </div>
   </div>
 </section>
@@ -384,8 +401,9 @@ footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border
         <svg id="plano" viewBox="0 0 100 100" role="img" aria-label="Plano del loteo con los catorce lotes, la calle interna y la Ruta 11"></svg>
         <div class="ley">
           <span><i style="background:#D9D2C3"></i>Disponible</span>
-          <span><i style="background:#8E8579"></i>Reservado</span>
-          <span><i style="background:repeating-linear-gradient(45deg,#B4582F 0 2px,transparent 2px 5px)"></i>Franja sobre la ruta</span>
+          <span><i style="background:#B4582F"></i>Reservado</span>
+          <span><i style="background:#131A24"></i>Elegido</span>
+          <span><i style="background:repeating-linear-gradient(45deg,#6F695F 0 2px,transparent 2px 5px)"></i>Franja de la línea eléctrica, sin construcciones</span>
         </div>
       </div>
       <div>
@@ -398,6 +416,7 @@ footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border
           <div><div class="v">10 %</div><div class="e">Cuotas 3 y 4</div></div>
           <div><div class="v">12,5 %</div><div class="e">Cuotas 5 y 6</div></div>
         </div>
+        <p class="ej" id="ejemplo"></p>
         <p class="cond">40&nbsp;% de anticipo y 6 cuotas mensuales; cada cuota es ese porcentaje del precio. Valores en dólares estadounidenses billete, sujetos a disponibilidad y a cambios sin aviso.</p>
       </div>
     </div>
@@ -416,9 +435,9 @@ footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border
     <h2>Ya se puede <span class="it">recorrer</span></h2>
     <p class="lead">La calle interna ya está abierta. Coordinamos la visita para que elijas tu lote parado en el lugar.</p>
     <div class="fotos">
-      <figure><picture><source srcset="img/calle-aire.webp" type="image/webp"><img src="img/calle-aire.jpg" alt="La calle interna entoscada vista desde el aire, con la ruta al fondo" loading="lazy" width="1200" height="1630"></picture><figcaption class="eb">La calle interna, desde el aire</figcaption></figure>
-      <figure><picture><source srcset="img/calle-suelo.webp" type="image/webp"><img src="img/calle-suelo.jpg" alt="La calle entoscada a nivel del suelo, con pasto a los costados" loading="lazy" width="1400" height="1050"></picture><figcaption class="eb">Calle entoscada</figcaption></figure>
-      <figure><picture><source srcset="img/frente.webp" type="image/webp"><img src="img/frente.jpg" alt="El frente del predio visto desde la ruta, con la arboleda" loading="lazy" width="1400" height="788"></picture><figcaption class="eb">Vista desde el frente</figcaption></figure>
+      <figure><picture><source srcset="img/calle-aire.webp" type="image/webp"><img src="img/calle-aire.jpg" alt="La calle interna entoscada vista desde el aire, entre el pasto" loading="lazy" width="1200" height="1163"></picture><figcaption class="eb">La calle interna, desde el aire</figcaption></figure>
+      <figure><picture><source srcset="img/calle-suelo.webp" type="image/webp"><img src="img/calle-suelo.jpg" alt="La calle entoscada a nivel del suelo, con pasto a los costados y la arboleda al fondo" loading="lazy" width="1400" height="1050"></picture><figcaption class="eb">Calle entoscada</figcaption></figure>
+      <figure><picture><source srcset="img/frente.webp" type="image/webp"><img src="img/frente.jpg" alt="El frente del predio visto desde la ruta, con la arboleda" loading="lazy" width="1400" height="788"></picture><figcaption class="eb">Desde el frente</figcaption></figure>
     </div>
   </div>
 </section>
@@ -426,15 +445,16 @@ footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border
 <section class="des" id="desarrollo">
   <div class="wrap">
     <div class="sec-eb eb">El desarrollo</div>
-    <h2>Tu empresa, <span class="it">sobre la Ruta</span> 11</h2>
+    <h2>Tu empresa, <span class="it">sobre la Ruta 11</span></h2>
     <p class="lead">Lo que trae cada lote para que empieces a construir lo tuyo.</p>
+    <figure class="vis"><picture><source srcset="img/loteo-frente.webp" type="image/webp"><img src="img/loteo-frente.jpg" alt="Vista ilustrativa de la calle interna con galpones comerciales a los dos lados y alumbrado LED" loading="lazy" width="1800" height="1012"></picture><figcaption class="eb">Imagen ilustrativa</figcaption></figure>
     <ol>
-      <li><span class="n">01</span><span><b>Calle interna con calzada de 8&nbsp;m,</b> entoscada y ya abierta.</span></li>
-      <li><span class="n">02</span><span><b>Red eléctrica</b> a cargo de la cooperativa COEMA.</span></li>
-      <li><span class="n">03</span><span><b>Alumbrado LED</b> en toda la calle interna.</span></li>
-      <li><span class="n">04</span><span><b>Acceso por la colectora</b> de la Ruta 11.</span></li>
-      <li><span class="n">05</span><span><b>Lotes amplios y regulares</b> de 40&nbsp;m de frente; los del frente, de 3.045&nbsp;m².</span></li>
-      <li><span class="n">06</span><span><b>Proyectos técnicos aprobados</b> de agua, efluentes y desagües, que se entregan con el boleto.</span></li>
+      <li><span><b>Calle interna con calzada de 8&nbsp;m,</b> entoscada y ya abierta.</span></li>
+      <li><span><b>Red eléctrica</b> a cargo de la cooperativa COEMA.</span></li>
+      <li><span><b>Alumbrado LED</b> en toda la calle interna.</span></li>
+      <li><span><b>Acceso por la colectora</b> de la Ruta 11.</span></li>
+      <li><span><b>Lotes amplios y regulares</b> de 37 a 40&nbsp;m de frente; los del frente, de 3.045&nbsp;m².</span></li>
+      <li><span><b>Proyectos técnicos aprobados</b> de agua, efluentes y desagües, que se entregan con el boleto.</span></li>
     </ol>
   </div>
 </section>
@@ -448,12 +468,11 @@ footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border
         <p>Abrí el mapa en el celular cuando estés en el predio: te muestra en qué lote estás parado, con sus medidas y su valor. También lo podés ver en Google Earth.</p>
         <div class="acc">
           <a class="btn btn-ac" href="mapa/">Abrir el mapa de lotes</a>
-          <a class="btn btn-ghost" href="ruta11/lotes.kmz" download>Ver en Google Earth</a>
+          <a class="btn btn-ghost" href="ruta11/lotes.kmz" download>Bajar para Google Earth</a>
         </div>
       </div>
       <a class="tel" href="mapa/" aria-label="Abrir el mapa de lotes">
-        <picture><source srcset="img/calle-aire.webp" type="image/webp"><img src="img/calle-aire.jpg" alt="" loading="lazy" width="1200" height="1630"></picture>
-        <div class="marca"><div class="eb" style="color:var(--accent)">Estás en el</div><b>Lote 9</b><div style="font-size:13px;color:var(--ink2)">2.365 m², 40 m sobre la calle</div></div>
+        <picture><source srcset="img/mapa-celu.webp" type="image/webp"><img src="img/mapa-celu.jpg" alt="Captura del mapa de lotes en el celular, con un lote elegido y su ficha" loading="lazy" width="780" height="1688"></picture>
       </a>
     </div>
   </div>
@@ -497,9 +516,10 @@ footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border
     </div>
     <div class="datos">
       <div>Ruta Provincial 11, km 405, General Madariaga</div>
-      <div><a href="https://wa.me/5491159651328" class="js-wa" target="_blank" rel="noopener">11 5965-1328</a> · <a href="https://www.instagram.com/macedagroup/" target="_blank" rel="noopener">@macedagroup</a></div>
+      <div><a href="https://wa.me/5491159651328" class="js-wa" target="_blank" rel="noopener">11 5965-1328</a></div>
+      <div><a href="https://www.instagram.com/macedagroup/" target="_blank" rel="noopener">@macedagroup</a></div>
     </div>
-    <div class="legal">© Maceda Group. Las fotos del predio son reales. Las distancias se midieron desde el ingreso del loteo. Valores sujetos a disponibilidad.</div>
+    <div class="legal">© Maceda Group. Las fotos del predio son reales; las imágenes de los galpones son ilustrativas. Las distancias se midieron desde el ingreso del loteo. Valores sujetos a disponibilidad.</div>
   </div>
 </footer>
 
@@ -568,23 +588,24 @@ footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border
   function el(t, a){ var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
   function pts(r){ return r.map(function(c){ var q = P(c); return q[0].toFixed(2) + ',' + q[1].toFixed(2); }).join(' '); }
   var defs = el('defs', {});
-  defs.innerHTML = '<pattern id="fr" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.1" height="3" fill="#B4582F" opacity=".55"/></pattern>';
+  defs.innerHTML = '<pattern id="fr" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="3" fill="#6F695F" opacity=".6"/></pattern>';
   F.forEach(function(f){
     var p = f.properties, g = f.geometry;
-    if (p.tipo === 'parcela') el('polygon', {points: pts(g.coordinates[0]), fill: '#EFEADF', stroke: '#131A24', 'stroke-width': .9});
+    if (p.tipo === 'parcela') el('polygon', {points: pts(g.coordinates[0]), fill: '#EFEADF'});
     if (p.tipo === 'calle') el('polygon', {points: pts(g.coordinates[0]), fill: '#F7F4EE'});
   });
-  var capas = {};
+  var capas = {}, nums = {};
   lotes.forEach(function(f){
     var p = f.properties, res = p.estado === 'reservado';
-    var pol = el('polygon', {points: pts(f.geometry.coordinates[0]), fill: res ? '#8E8579' : '#D9D2C3', stroke: '#F4F1EA', 'stroke-width': 1.1, 'class': 'lote', tabindex: 0,
+    var pol = el('polygon', {points: pts(f.geometry.coordinates[0]), fill: res ? '#B4582F' : '#D9D2C3', stroke: '#F4F1EA', 'stroke-width': 1.1, 'class': 'lote', tabindex: 0,
                              'aria-label': 'Lote ' + p.n + (res ? ', reservado' : ', USD ' + fmt(p.precio))});
     pol.addEventListener('click', function(){ marcar(p.n, true); });
     pol.addEventListener('keydown', function(e){ if (e.key === 'Enter') marcar(p.n, true); });
     capas[p.n] = pol;
     var c = P(p.centro);
-    var t = el('text', {x: c[0], y: c[1] + 4, 'text-anchor': 'middle', 'font-family': 'Instrument Serif, Georgia, serif', 'font-size': 13, fill: res ? '#F4F1EA' : '#131A24', 'pointer-events': 'none'});
-    t.textContent = p.n;
+    var t = el('text', {x: c[0], y: c[1] + (res ? 1 : 4), 'text-anchor': 'middle', 'font-family': 'Instrument Serif, Georgia, serif', 'font-size': 13, fill: res ? '#F4F1EA' : '#131A24', 'pointer-events': 'none'});
+    t.textContent = p.n; nums[p.n] = t;
+    if (res){ var r2 = el('text', {x: c[0], y: c[1] + 9, 'text-anchor': 'middle', 'font-family': 'Archivo, sans-serif', 'font-size': 5.2, 'letter-spacing': '.8', 'font-weight': 600, fill: '#F4F1EA', 'pointer-events': 'none'}); r2.textContent = 'RESERVADO'; }
   });
   if (franja) el('polygon', {points: pts(franja.geometry.coordinates[0]), fill: 'url(#fr)', 'pointer-events': 'none'});
   if (eje){ el('polyline', {points: pts(eje.geometry.coordinates), fill: 'none', stroke: '#131A24', 'stroke-width': .6, 'stroke-dasharray': '3 3', opacity: .5}); }
@@ -596,15 +617,21 @@ footer .legal{grid-column:1/-1;font-size:12px;color:rgba(244,241,234,.45);border
   tr.textContent = 'RUTA PROVINCIAL 11';
 
   var actual = null;
+  function ejemplo(p){
+    var e = document.getElementById('ejemplo'); if (!e) return;
+    var v = p.precio, f = function(x){ return 'USD ' + fmt(Math.round(x)); };
+    e.innerHTML = 'Ejemplo, lote ' + p.n + ' de ' + f(v) + ': anticipo de <b>' + f(v * .4) + '</b> y cuotas de <b>' + f(v * .075) + '</b>, <b>' + f(v * .1) + '</b> y <b>' + f(v * .125) + '</b> (dos de cada una).';
+  }
   function marcar(n, desdePlano){
-    if (actual){ capas[actual] && capas[actual].classList.remove('sel'); var a = document.getElementById('fila' + actual); a && a.classList.remove('sel'); }
+    if (actual){ capas[actual] && capas[actual].classList.remove('sel'); nums[actual] && nums[actual].classList.remove('sel'); var a = document.getElementById('fila' + actual); a && a.classList.remove('sel'); }
     actual = n;
-    capas[n] && capas[n].classList.add('sel');
+    capas[n] && capas[n].classList.add('sel'); nums[n] && nums[n].classList.add('sel');
     var fila = document.getElementById('fila' + n); fila && fila.classList.add('sel');
     if (desdePlano && fila && window.matchMedia('(max-width: 899px)').matches) fila.scrollIntoView({behavior: 'smooth', block: 'center'});
     var p = lotes.filter(function(f){ return f.properties.n === n; })[0];
-    if (p && p.properties.estado !== 'reservado') sel.value = String(n);
+    if (p && p.properties.estado !== 'reservado'){ sel.value = String(n); ejemplo(p.properties); }
   }
+  ejemplo(lotes[0].properties);
 
   // formulario -> WhatsApp con la consulta escrita
   document.getElementById('form').addEventListener('submit', function(e){
